@@ -1,0 +1,277 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath,amssymb,amsthm} % For math environments and symbols
+%\usepackage{geometry} % For page layout
+\usepackage{hyperref} % For hyperlinks
+\usepackage{graphicx} % For graphics
+%\usepackage{caption} % For custom captions (if needed)
+\usepackage{enumerate}
+\usepackage{enumitem} % For custom enumeration labels (replaces enumerate package)
+\usepackage{tikz}
+\usepackage{caption}
+\usepackage{wasysym}  % Provides card suit symbols like \spadesuit, \heartsuit, etc.
+\usepackage{textcomp} % For additional symbols
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{tikzmark,arrows.meta}
+\usepackage{float}
+\usepackage{multicol}  
+
+
+% Define an "example" environment for clarity
+\newtheorem{example}{Example}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{theorem}{Theorem}
+\usepackage[top=1in, bottom=1in, left=1in, right=1in]{geometry}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{placeins}
+
+% Define colors
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+% Define listing style
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\lstset{style=mystyle}
+
+
+\title{ACMS 40390: Computer Project 3}
+\author{Leonardo Molina}
+\date{April 2025}
+
+
+\begin{document}
+\maketitle
+\textbf{Note: All problems were solved using the codes provided in class folder.
+Any extra codes that were used are included in the document. As well, the notebook
+is attached in the assignment for reference if needed. The notebook contains all function declarations of all the methods used.}
+\begin{enumerate}
+    \item Consider the following initial-value problem:
+
+    \begin{equation}
+        y'(t)=-3y,\quad\quad 0\leq t\leq 6, \quad y(0)=1
+    \end{equation}
+    The true solution to this problem is $y(t) = e^{-3t}$.
+    \begin{enumerate}
+        \item [a)]For which values of h and N are Euler’s method, Taylor’s method of order 2 and the Midpoint method stable when applied to approximate the solution of problem (1)? Compute the stability regions analytically and compare the stability regions for the three methods. \textbf{Upload your calculations to Canvas.}
+        \item []
+        \item[] \textcolor{red}{\textbf{Solution:}}
+        \item [] $f(t,y)=-3y$ and $y'(t)=f(t,y)$
+        \item [] \textbf{Euler's Method}
+        \[w_o=1\]
+        \[w_{i+1}=w_i+hf(t_i,w_i)\]
+        \[w_{i+1}=w_i+h(-3w_i)=w_i(1-3h)\]
+        In order to find h and N we must solve for range of stability for h using $|1-3h| < 1$. 
+        \[|1-3h|<1\quad\rightarrow\quad-1<1-3h<1\quad\rightarrow\quad -2<-3h<0\]
+        \[\textcolor{red}{\frac{2}{3}>h>0\quad\text{or} \quad 0< h< \frac{2}{3}}\]
+        To solve for N we solve 
+        $h=\frac{b-a}{N}\rightarrow  N=\frac{b-a}{h}$. Since h is an inequality we take the max to be at 6 and have the relation: $N>\frac{b-a}{6}$
+
+        
+        \[\textcolor{red}{N>\frac{6-0}{\frac{2}{3}}=\frac{6}{\frac{2}{3}}=9
+     \quad \longleftrightarrow\quad  N>9}\]
+
+        \item [] \textbf{Taylor's method of order 2}
+
+        \[
+        \begin{array}{ccc}
+             w_{i+1}=w_i+hT^{(2)}(t_i,w_i)\quad & \quad T^{(2)}(t_i,w_i)=f(t_i,w_i)+\frac{h}{2}\frac{d}{dt}f(t_i,w_i)\quad &\quad\frac{d}{dt}f(t_i,w_i)=\frac{\partial f}{\partial t}+\frac{\partial f}{\partial y}y'\\[2ex]
+             \big|&\big|& \frac{d}{dt}f(t_i,w_i)=0-3y'\\[2ex]
+             \big|& \big\downarrow& \frac{d}{dt}f(t_i,w_i)=9y\\[2ex]
+             \big\downarrow& T^{(2)}(t_i,w_i)=-3w_i+\frac{h}{2}(9w_i) &\\[2ex]
+             w_{i+1}=w_i+h(-3w_i+\frac{h}{2}(9w_i))\\[2ex]
+             w_{i+1}= w_i -3hw_i+\frac{9h^2}{2}w_i \\[2ex]
+             w_{i+1} = w_i(1-3h+\frac{9h^2}{2}) 
+
+        \end{array}
+        \]
+        In order to find h and N we must solve for the range of stability for h using $|1-3h+\frac{9h^2}{2}|<1$
+        \[|1-3h+\frac{9h^2}{2}|<1 \quad\rightarrow\quad -1 < 1-3h+\frac{9h^2}{2}<1\quad\rightarrow\quad -2<-3h+\frac{9}{2}h^2<0 \]
+        To solve this we split the inequality into two inequalities and solve for the range of stability for both. The two inequalities are: $-2<-3h+\frac{9h^2}{2}$ and $-3h+\frac{9h^2}{2}<0$. 
+        \[\begin{array}{cc}
+             -2<-3h+\frac{9h^2}{2}\quad\quad\quad\quad\quad\quad\quad\quad& \quad\quad\quad\quad\quad\quad\quad\quad-3h+\frac{9h^2}{2}<0\\[1ex]
+             0<2-3h+\frac{9}{2}h^2\quad\quad\quad\quad\quad\quad\quad & \quad\quad\quad\quad\quad\quad\quad\quad h(-3+\frac{9}{2}h)<0\\[1ex]
+             \frac{3\pm \sqrt{9-18\times2}}{9}=\frac{3}{9}\pm \frac{\sqrt{-27}}{9}\quad\quad\quad\quad\quad\quad & \quad\quad\quad\quad\quad\quad\quad\text{Roots are $h=0$ and $h=\frac{2}{3}$
+             } \\[1ex]
+             \text{h is always positive, $h\in \mathbb{R}$}\quad\quad\quad\quad\quad\quad & \quad\quad\quad\quad\quad\quad\quad\quad 0 < h <\frac{2}{3}
+        \end{array}\]
+        The interval that h is stable is \textcolor{red}{$0<h<\frac{2}{3}$}. To solve for N we take the max of the inequality and solve the relation: $N>\frac{b-a}{2/3}$. 
+        \[\textcolor{red}{N>\frac{6-0}{2/3}=6\times\frac{3}{2}=9\quad\longleftrightarrow\quad N>9}\]
+        \item [] \textbf{Midpoint Method}
+        \[\begin{array}{c}
+             w_{i+1}=w_i+hf\big(t_i+\frac{h}{2},w_i+\frac{h}{2}f(t_i,w_i)\big)\\[2ex]
+             w_{i+1}=w_i+hf(t_i+\frac{h}{2},w_i+\frac{h}{2}(-3w_i))\\[2ex]
+             w_{i+1} = w_i+h(-3(w_i+\frac{h}{2}(-3w_i))\\[2ex]
+             w_{i+1} = w_i+h(-3w_i+\frac{9}{2}hw_i)=w_i-3hw_i+\frac{9}{2}h^2w_i\\[2ex]
+             w_{i+1}=w_i(1-3h+\frac{9}{2}h^2)
+        \end{array}
+        \]
+        In order to find h and N we must solve for the range of stability for h using $|1-3h+\frac{9}{2}h^2|<1$. Since this is the same inequality as Taylor's method order 2, we can use the same h and N. h is \textcolor{red}{$0<h<\frac{2}{3}$ and \textcolor{red}{$N>9$}}
+        \item []
+        \item [] \textcolor{red}{Comparing the three different methods, we see that when solving for stability analytically the regions for the 3 methods are the same. For all three methods $0<h<\frac{2}{3}$ and $N>9$.} 
+
+       
+
+        
+        \item [b)] Use Euler’s method, Taylor’s method of order 2 and the Midpoint method to approximate the solution to the initial-value problem (1) with N = 6. Compare solutions obtained with different methods to the true solution on the same graph. \textbf{Save the graph and upload it to Canvas. Include a legend with the graph. Report the computational time needed for each method. Comment on the stability and accuracy of each method.}
+
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.75\linewidth]{partb.png}
+            \caption{IVP with N=6}
+            \label{fig:enter-label}
+        \end{figure}
+        \begin{table}[H]
+            \centering
+            \begin{tabular}{c|c}
+                 \hline 
+                 Method & Computational time (s)\\ \hline 
+                 Euler's method & 9.250640869140625e-05 \\
+Taylor's method of order 2 & 8.296966552734375e-05 \\
+Midpoint method & 6.4849853515625e-05\\
+            \end{tabular}
+           
+            \label{tab:my_label}
+        \end{table}
+        \item [] \textcolor{red}{We see initially the three methods seem to roughly follow the true solution. But after the second iteration the results for the three methods begin to blow up. This makes sense since for all the methods N must be greater than 6 and here N = 6. This means that the methods would not be stable and thus will blow up.  \\
+        The fastest method is Midpoint, followed by Taylors and then Eulers Method.}
+        
+        \item [c)] Use Euler’s method, Taylor’s method of order 2 and the Midpoint method to approximate the solution to the initial-value problem (1) with N = 9. Compare solutions obtained with different methods to the true solution on the same graph. \textbf{Save the graph and upload it to Canvas. Include a legend with the graph. Report the computational time needed for each method. Comment on the stability and accuracy of each method. }
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.75\linewidth]{partc.png}
+            \caption{IVP with N=9}
+            \label{fig:enter-label}
+        \end{figure}
+        \begin{table}[H]
+            \centering
+            \begin{tabular}{c|c}
+                \hline
+                Method & Computational time (s)\\ \hline
+                Euler's method & 0.00013446807861328125\\
+Taylor's method of order 2 & 0.00019407272338867188\\
+Midpoint method & 0.0001442432403564453
+            \end{tabular}
+            \label{tab:my_label}
+        \end{table}
+        \item [] \textcolor{red}{Here we see the three methods don't necessarily blow-up. But, Euler's Method oscillates at each point. Additionally, Taylors Method and Midpoint method are on top of each other and or not accurate model of the true solution. Again, this could be explained by the three methods needing N that are larger than 9. \\
+        Fastest Method is Euler's Method, then Midpoint, then Taylors.}
+        
+
+        
+        \item [d)] Use Euler’s method, Taylor’s method of order 2 and the Midpoint method to approximate the solution to the initial-value problem (1) with N = 50. Compare solutions obtained with different methods to the true solution on the same graph. \textbf{Save the graph and upload it to Canvas. Include a legend with the graph. Report the computational time needed for each method. Comment on the stability and accuracy of each method.}
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.75\linewidth]{partd.png}
+            \caption{IVP with N=50}
+            \label{fig:enter-label}
+        \end{figure}
+        \begin{table}[H]
+            \centering
+            \begin{tabular}{c|c}
+                \hline 
+                Method & Computational time (s) \\ \hline 
+                Euler's method & 0.0001380443572998047\\
+Taylor's method of order 2 & 0.00013709068298339844 \\
+Midpoint method & 0.0001239776611328125 \\
+            \end{tabular}
+            \label{tab:my_label}
+        \end{table}
+        \item [] \textcolor{red}{The three methods are a roughly accurate model for the true solution. The graph demonstrates that Taylors Methods of order 2 and Midpoint Method are the most accurate, since they lay on top of the true solution. It also demonstrates that Euler method is roughly accurate following closely to the true solution. Additionally, all three methods appear to be stable in this region as no method appears to be blowing up.  \\
+        Fastest method is Midpoint, then Taylor's, and then finally Euler's}
+    \end{enumerate}
+    \item Consider the following initial-value problem:
+    \[y'(t) = -50ty^2, \quad\quad-1 \leq t \leq 1, \quad\quad y(-1) = \frac{1}{26}.\]
+    \item [] The true solution to this problem is $y(t) = \frac{1}{1 + 25t^2}$ . Solve the problem using Heun’s method, the Runge-Kutta 4th order method and Taylor’s method of order 3 using N = 20. Compute the relative errors obtained for each method at t = 0. Compare solutions obtained with different methods to the true solution on the same graph. Which method is the most accurate? \textbf{Save the graph and upload it to Canvas, together with the relative errors. Answer the question about accuracy.}
+    \item [] 
+    \item [] Derivation of Taylor method order 3
+    \end{enumerate}
+    
+    \[\begin{array}{ccc}
+         w_{i+1}= w_i+hT^{(3)}(t_i,w_i) & T^{(3)}(t_i,w_i)=f(t_i,w_i)+\frac{h}{2}\frac{d}{dt}f(t_i,w_i)+\frac{h^2}{3!}\frac{d^2}{dt^2}f(t_i,w_i) &\frac{d}{dt}f(t_i,w_i)=\frac{\partial f}{\partial t}+\frac{\partial f}{\partial y}y' \\[2ex]
+         & & \frac{d}{dt}f(t_i,w_i)=-50y^2-100ty(-50ty^2)\\[2ex] 
+         & & \frac{d}{dt}f(t_i,w_i)=-50y^2+5000t^2y^3
+         \\[2ex]
+         & & \frac{d^2}{dt^2}f(t_i,w_i)= \frac{\partial}{\partial t}\frac{\partial f}{\partial t} + \frac{\partial }{\partial y} \frac{\partial f}{\partial t}y' \\[2ex]
+         & & = 10,000ty^3+(-100y +15,000t^2y^2)y'\\[2ex]
+         \end{array}
+         \]
+         \[\begin{array}{cc}
+              
+         & T^{(3)}(t_i,w_i)=f(t_i,w_i)+\frac{h}{2}(-50y^2+5000t^2y^3)+\frac{h^2}{3!}(10,000ty^3+(-100y +15,000t^2y^2)(-50ty^2)\\[2ex]
+    \end{array}\]
+    \[w_{i+1}=w_i+h(-50ty^2+\frac{h}{2}(-50y^2+5000t^2y^3)+\frac{h^2}{3!}(10,000ty^3+(-100y +15,000t^2y^2)(-50ty^2))\]
+     Since a code does not exist for Heun's Method in the class folder, it has been implemented as a separate function below. 
+ \begin{lstlisting}[language=Python]
+def heuns_method(dt: np.ndarray, f: Callable[[float, float], float], N: float, h: float, alpha: float) -> np.ndarray:
+  """
+  params:
+    dt: np.ndarray, mesh nodes
+    f: Callable[[float, float], float]: function of the ode
+    N: number of mesh points
+    h: double, step-size/time-size
+    alpha: double, initial condition
+
+  return
+    wH: Heun's method for the ODE
+  """
+  wH = np.zeros(N+1)
+  wH[0] = alpha 
+  for i in range(0, N):
+    wH[i+1] = wH[i] + (h/4)*(f(dt[i], wH[i])+3*f(dt[i]+(2*h)/3, wH[i]+(2*h)/3*f(dt[i]+h/3, wH[i]+h/3*f(dt[i],wH[i]))))
+  return wH
+ \end{lstlisting}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{q2.png}
+    \caption{IVP with N=20}
+    \label{fig:enter-label}
+\end{figure}
+\begin{table}[h]
+    \centering
+    \begin{tabular}{c|c|c|c}
+        \hline 
+        Method & Approximation & Relative Error & Percent Error \\ \hline 
+        Actual & 1 & - & -\\
+        Heun's Method &  0.921878395292014 & 0.07812160470798646 & 7.812160470798646 \% \\
+        
+        Runge-Kutta 4th order &
+        0.988887356487195 & 0.011112643512805498  & 1.1112643512805498 \% \\
+        
+        Taylors Method order 3 &
+        0.962207503052255 & 0.03779249694774467 & 3.779249694774467 \% 
+
+        
+    \end{tabular}
+    \label{tab:my_label}
+\end{table}
+
+  To ensure accurate mesh points, I created a new vector using np.linspace. This method allowed me to have the exact point at 0. After creating the new vector, I ran the methods again to generate the approximation of the ODE. Comparing between np.linspace and np.arange no notable difference was noticed until the 14-15th decimal place. But, for consistency in this problem, I used np.linspace to report error and accuracy. \\
+
+
+  \textcolor{red}{ From the table above it is clear to see that the most accurate method is Runge-Kutta 4th order method with a percent error of 1.11 \%. The next best method is Taylors Method order 3 with a percent error of 3.77\%. The least accurate method out of the three is Heun's Method with a percent error of 7.81 \%.} 
+\end{document}
