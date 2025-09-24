@@ -1,0 +1,236 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath,amssymb,amsthm} % For math environments and symbols
+%\usepackage{geometry} % For page layout
+\usepackage{hyperref} % For hyperlinks
+\usepackage{graphicx} % For graphics
+%\usepackage{caption} % For custom captions (if needed)
+\usepackage{enumerate}
+\usepackage{enumitem} % For custom enumeration labels (replaces enumerate package)
+\usepackage{tikz}
+\usepackage{caption}
+\usepackage{wasysym}  % Provides card suit symbols like \spadesuit, \heartsuit, etc.
+\usepackage{textcomp} % For additional symbols
+\usepackage{subcaption}
+\usepackage{xcolor}
+% Define an "example" environment for clarity
+\newtheorem{example}{Example}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{theorem}{Theorem}
+\usepackage[top=1in, bottom=1in, left=1in, right=1in]{geometry}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{placeins}
+
+% Define colors
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+% Define listing style
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\lstset{style=mystyle}
+
+
+\title{ACMS 40390: Computer Project 1}
+\author{Leonardo Molina}
+\date{February 2025}
+
+\begin{document}
+
+\maketitle
+    \begin{enumerate}
+        \item [] \textbf{Note: For all problems were solved using desmos and the codes provided in class folder. Any extra codes that were used are included in the document. As well, the notebook is attached in the assignment for reference if needed. The notebook contains all function declarations of Bisection, Fixed-point, Newtons, Secant, and Steffensen's method. In addition, there is the extra function used to compute numerical convergence called convergence\_rate().}
+        \item Consider problem \[x = \frac{3}{x^2}+3\]
+        \item [] Determine an interval on which the Fixed-Point Iteration algorithm will converge. Make sure that the conditions needed for the Bisection method are also satisfied on that interval. Using that interval, determine a solution accurate to $10^{-7}$ using the Bisection method, the Fixed-Point Iteration, Newton’s method, and Secant method. Use the same initial condition $p_0$ for the Fixed-Point Iteration, Newton’s method and Secant method. As a second initial condition for the Secant method, use the first approximation obtained using Newton’s method. 
+        \item [] Turn in work showing how the interval was chosen, write the initial condition that was chosen, and write the approximation of the solution of the problem obtained using each method, as well as the number of iterations needed for each method to converge. Compare the number of iterations needed by each algorithm.
+        \item []\textcolor{red}{Solution:}
+        \item [] First step is putting this equation into root-finding and fixed-point form. This problem is already in fixed-point form as we know that $g(x)=x$ and thus the fixed-point form is: $g(x)=\frac{3}{x^2}+3$. The root-finding form can be found by rearranging the values to one side to get: $x-\frac{3}{x^2}+3=0$. Now that we have both equations, the next step will be to find an interval that satisfies both fixed-point and bisection method. 
+        \FloatBarrier 
+        \begin{figure}[!h]
+            \centering
+            \includegraphics[width=0.75\linewidth]{Screenshot 2025-02-14 174738.png}
+            \caption{Initial Graphing of Fixed-point and Root-finding equations}
+            \label{fig:enter-label}
+        \end{figure}
+        \item [] Using Figure 1 we can see that in order to satisfy the conditions needed for both methods the lower bound must be greater than 1. This is because before 1 the root-finding equation (green) does not turn positive at any point. Thus, this will not satisfy one of the starting conditions for bisection method ($f(a)f(b)<0$). In addition, before 1 the fixed-point equation approaches infinity meaning it will not satisfy $g(x)\in [a,b] \text{ for all } x\in [a,b] $. Lastly, both equations presented are continuous from any point [a,b] after the point 1. This satisfies the conditions that the functions need to be continuous on [a,b] ($f\in C[a,b]$). 
+        \begin{figure}[!h]
+            \centering
+            \includegraphics[width=0.75\linewidth]{Screenshot 2025-02-14 182333.png}
+            \caption{Bounded fixed-point equation}
+            \label{fig:Figure 2}
+        \end{figure}
+        \item [] In Figure 2, the best interval is shown to be [3, 4]. This was found using the graphing tools in Desmos and knowing the conditions needed to be satisfied to run the different methods for this problem. 
+        \item [] For bisection method the conditions needed are that are that $f$ is continuous on [3,4] with $f(3)$ and $f(4)$ being opposite signs. From the graph we can see that $f$ is continuous on [3,4], $f(3)=-0.333333$ and $f(4)=0.8125$. Thus all conditions are met for bisection method and this interval can be used to run the method.
+        \item [] For fixed-point iteration algorithm to apply we need to satisfy two conditions. The first condition is satisfied by $g(x)$ being continuous on [3,4]. The second condition is that $g(x)\in [3,4] \text{ for all } x\in [3,4]$. From Figure 2 we can see this condition is satisfied because the maximum is $g(3)=3.33333$ and the minimum is $g(4)=3.1875$. Thus, both conditions are satisfied to allow for fixed-point iteration. Additionally, $|g'(x)|\leq k$ is maximized at $g'(3)=-0.22222$ and thus $k=0.22222$. Since, $k < 1$ this tells us on the interval there will be a unique fixed point for the equation to converge toward to. 
+        \item [] Finally, the initial condition chosen is $p_0=3.5$. This was selected because its $p_1$ for bisection method and since $f'(p_o)\neq0$ which is a condition that must be true to run Newtons Method. This will be the initial condition $p_0$ for Fixed-Point Iteration, Newton's method and Secant method. The 2nd initial condition for Secant Method will be the first approximation obtained using Newton's Method. 
+        \item [] In Table 1 (shown below), the results are presented for all the methods finding either the fixed point or root of the equations described above. The slowest of the methods by far is Bisection Method which had more than double the iterations compared to the rest of the Methods. The next best method after bisection has to be fixed-point iteration with a meager 9 iterations to converge. The next best method is Newtons Method which converged to the root in 4 iterations. Finally, the best method was Secant Method which converged in 3 iterations with the only downside being that it does need two initial conditions. In this case the second initial condition was drawn picked out of the first approximation of the Newtons Method. 
+        \begin{table}[h]
+            \centering
+            \begin{tabular}{c|c|c|c}
+                \hline
+                Method & Initial Condition & Root/Fixed Point & Iteration \\
+                 \hline
+                 Bisection Method & - & 3.279018759727478 & 23\\
+                 Fixed-Point Iteration & $p_0=3.5$ &  3.2790187618336084 & 9\\
+                 Newton Method & $p_0=3.5$ & 3.2790187861665934 & 4\\
+                 Secant Method & $p_0 = 3.5,\hspace{2mm} p_1=3.2762148337595907$ & 3.279018786166575 & 3
+            \end{tabular}
+            \caption{Methods and how each performed }
+            \label{tab:my_label}
+        \end{table}
+    \\\\
+    \item Consider problem \[x^4-4x^2=-2\] on [1.5, 2.5]. Use the Bisection method, the Fixed-Point Iteration, Newton’s method, and Secant method to determine a solution accurate to $10^{-7}$. Use the initial condition $p_0=1.5$ for the Fixed-Point Iteration, Newton’s method and Secant method. As a second initial condition for the Secant method use the first approximation obtained using Newton’s method. Before running the Fixed-Point Iteration method, make sure (and prove theoretically) that the method converges based on your definition of the fixed point problem.
+    \item [] Note: Make sure to transform the equation into a root-finding problem or a fixed point problem, depending on the method you are using to solve it. The equation has a unique fixed point on a given interval, so make sure to define your functions correctly.
+    \item [] Turn in work showing your choice of $f$ for $f (x) = 0$ problems, and $g$ for $g(x) = x$ problems, as well as the calculations showing that your choice of g satisfies conditions required for the fixed point iteration to converge. Write the approximations of the solution of the problem obtained using each method. Compare the number of iterations needed by each algorithm.
+    \item [] \textcolor{red}{Solution: }
+    \item [] The first step is to transform the given equation into root-finding and fixed-point problems. To transform the equation into root-finding problem we can add 2 to the other side to get: $x^4-4x^2+2=0$.To convert the given equation to a fixed-point problem we can add $4x^2$ to the right-hand side and divide the 4th root to be in the form of $g(x)=x$ this results in the problem: $g(x)=(4x^2-2)^{\frac{1}{4}}$. 
+    \item[] Next step is to prove that fixed-point algorithm will converge. The 1st condition is that $g(x)\in C[1.5,2.5]$ which is true since the function is continuous on this interval. The only time this function is not continuous is when $x\in(-0.5,0.5)$ as this will create a complex number, but since we are in the interval of [1.5, 2.5] the function is continuous. The next condition to be met is that  $g(x)\in [1.5,2.5] \text{ for all } x\in [1.5,2.5] $. There are no apparent critical points for $g(x)$ thus we just check the endpoints to see if they fall within the interval. $g(1.5)=1.62658$ and $g(2.5)=2.18994$ this satisfies the second condition as $g(x)\in [1.5,2.5] \text{ for all } x\in [1.5,2.5] $. Additionally, we can check $|g'(x)|\leq k$ for unique fixed points. Since $g'(x)$ has no critical values we check the endpoints to maximize this equality where $g'(1.5)=0.6971$ and $g'(2.5)=0.47607$. Thus, $k=0.6971$ which means $k<1$, proving that we have a unique fixed point. To further demonstrate all the conditions are met for fixed-point iteration, figure 3 shows that it satisfies all conditions by plotting the fixed-point equation and interval [1.5, 2.5]. 
+    \begin{figure}[h]
+        \centering
+        \includegraphics[width=0.75\linewidth]{Screenshot 2025-02-14 201534.png}
+        \caption{Root-finding and Fixed-Point equations plotted}
+        \label{fig:enter-label}
+    \end{figure}
+    \item [] Running the code for each method generates the root/fixed points on Table 2. From the results this time fixed-point iteration algorithm is the slowest to converge with 27 iterations. This could be due to starting at the endpoint of the interval given, since the algorithm continuously plugs in the previous approximation into $g$. The next best method would be Bisection Method which converged in 24 iterations. This Method is slightly better than fixed-point algorithm for this problem and initial condition. Meaning, if a better initial condition were to be picked for fixed-point iteration its convergence will be significantly faster than Bisection Method. This time the 2nd best method is Secant Method which converged in 9 iterations. Whereas the best convergence was with the Newtons Method, converging in 8 iterations. 
+    \begin{table}[h]
+        \centering
+        \begin{tabular}{c|c|c|c}
+            \hline
+             Methods & Initial Condition & Root/Fixed Point & Iteration \\
+             \hline 
+             Bisection Method & - & 1.8477590680122375 & 24\\
+             Fixed-Point iteration & $p_0=1.5$ &  1.8477588367486766 & 27\\
+             Newtons Method & $p_0=1.5$ &  1.8477590650225735 & 8\\
+             Secant Method & $p_0=1.5, \hspace{2mm}p_1=2.791666666666667$ & 1.8477590650366158 & 9 \\
+        \end{tabular}
+        \caption{Methods and how each performed}
+        \label{tab:my_label}
+    \end{table}
+    \item Function $g(x)=\frac{e^x}{x^2}$ has a unique fixed point x = 1.85718386020783 in [1, 4]. Use the Fixed Point Iteration and the Steffensen’s method to approximate the solution accurate to within $10^-9$ using $x_0=3$. Compare the number of iterations required by each method to converge. Compute the numerical rates of convergence for the Fixed Point Iteration using the first 10 approximations, and for the Steffensen’s method using the first 5 approximations, including the initial condition in both cases. Which method converges faster?
+    \item [] \textcolor{red}{Solution: }
+    \begin{table}[h]
+        \centering
+        \begin{tabular}{c|c|c|c}
+            \hline
+            Methods & Initial conditions & Root/Fixed Point & Iteration \\
+            \hline
+            Fixed-Point Iteration & $x_0=3$ & 1.8571838602525568 & 12\\
+            Steffensen's Method & $x_0=3$ & 1.8571838602078352 & 5
+        \end{tabular}
+        \caption{Fixed-Point vs. Steffensen's Method}
+        \label{tab:my_label}
+    \end{table}
+    \item [] As shown in table 3 at first glance we see that Steffensen's Methods takes fewer iterations to reach the fixed-point. To compute the Convergence we must use: \[ \alpha = \frac{\ln(\frac{|x_{n+1}-x|}{|x_{n+2}-x|})}{\ln(\frac{|x_n-x|}{|x_{n+1}-x|})}\]
+    \item [] For the numerical convergence we have that x in this case is 1.8571838602078. We know this because the numerical convergence equation for $\alpha$ is derived from Error analysis of iterative methods which is shown below. 
+    \[\lim_{x \to \infty} \frac{|p_{n+1}-p|}{|p_n-p|^\alpha}=\lambda\]
+    Then $\{p_n\}^\infty_{n=1}$ converges to p of order $\alpha$, with asymptotic error constant $\lambda$. In this case we know that the equation $g(x)$ will converge to the fixed point x = 1.8571838602078 in the interval [1,4]. Thus, this means our p or our x in the convergence formula will be p = 1..8571838602078. This means our convergence formula turns to:
+    \[ \alpha = \frac{\ln(\frac{|x_{n+1}-1.8571838602078|}{|x_{n+2}-1.8571838602078|})}{\ln(\frac{|x_n-1.8571838602078|}{|x_{n+1}-1.8571838602078|})}\]
+
+    \item [] In order to compute the converge we need the approximations for both methods. For this problem we need the first 10 approximations of Fixed-point and the first 5 Approximations of Steffensen's. The approximations are shown below:
+    % \[\text{Fixed-Point:}\left[\begin{array}{l}
+    %      2.23172632479863, 1.8704433334342623, 1.8553852834988593, \\1.857442486941122, 1.8571469605150805, 1.857189130820149,\\ 1.8571831074944407, 1.857183967707765, 1.8571838448551166, \\1.8571838624004513
+    % \end{array}\right]\]
+    % \[\text{Steffensens: }\left[ \begin{array}l
+    %      1.549734764337235, 1.872410884016712, 1.857198722109882,\\ 1.8571838602228485, 1.8571838602078352
+    % \end{array}\right]\]
+    % \item [] For better clarity table 4 is also provided down below to see the approximations for both fixed-point and steffensen's. 
+    \begin{table}[h]
+        \centering
+        \caption{Initial approximations }
+        \label{tab:my_label}
+        \begin{tabular}{c|c|c|c}
+        \hline
+        \multicolumn{2}{c|}{Bisection-Method Approximations} & \multicolumn{2}{c}{Steffensen's Approximations} \\ \hline
+        Approximation Number & Approximation & Approximation Number & Approximation \\ \hline
+        $b_1$ & 2.23172632479863 & $s_1$ & 1.549734764337235 \\
+        $b_2$ & 1.8704433334342623 &  $s_2$ &  1.872410884016712\\
+        $b_3$ & 1.8553852834988593 & $s_3$ & 1.857198722109882 \\
+        $b_4$ & 1.857442486941122 & $s_4$ & 1.8571838602228485\\
+        $b_5$ & 1.8571469605150805 & $s_5$ & 1.8571838602078352 \\
+        $b_6$ & 1.857189130820149 &  & \\
+        $b_7$ & 1.8571831074944407& & \\
+        $b_8$ & 1.857183967707765 & & \\
+        $b_9$ & 1.8571838448551166 & & \\
+        $b_{10}$ & 1.8571838624004513 & & \\
+        \end{tabular}
+    \end{table}
+    \item []To compute the numerical convergences from the approximations of fixed-point and steffensen's method I used the following algorithm. 
+    \begin{lstlisting}[language=Python]
+    def convergence_rate(approx, p):
+      '''
+      approx - approximations of a given method 
+      p - actual value of the fixed-point  
+      '''
+    
+      if len(approx) <= 3:
+        print("list must be larger than 3")
+        return
+    
+      convrg_list = [] # the list convergences 
+    
+      for i in range(len(approx)-2):
+        # compute the numerator of the convergence formula 
+        top = math.log(np.abs(approx[i+1] - p)/np.abs(approx[i+2]-p))
+    
+        # compute the denominator of the convergence formula 
+        bottom = math.log(np.abs(approx[i] - p)/np.abs(approx[i+1]-p))
+    
+        # divide the two and append them 
+        convrg_list.append(top/bottom)
+      return convrg_list
+    \end{lstlisting}
+    
+    \item []Computing for the convergence from the approximations we get the following numerical convergences:
+    % \[\text{Fixed-Point:}\left[\begin{array}{l}
+    %      0.5979409908808946, 0.970790878848798, 1.0040309784100117,\\ 0.999421758434133, 1.0000825604051762, 0.9999879905828613,\\ 1.00000323036613, 0.999988964247029
+    % \end{array}\right]\]
+    % \[\text{Steffensens: }\left[ \begin{array}l
+    %      2.3066480724851703, 1.9911963312441734, 0.4386730513668118
+    % \end{array}\right]\]
+    \end{enumerate}
+    \begin{table}[h]
+        \centering
+        \caption{Convergences}
+        \label{tab:my_label}
+        \begin{tabular}{c|c|c|c|c|c}
+        \hline
+        \multicolumn{3}{c|}{Bisection-Method Convergences} & \multicolumn{3}{c}{Steffensen's Convergences} \\ \hline
+        alphas  & Approximations & Convergence& alphas  & Approximations & Convergece \\ \hline
+        $\alpha_1$ & $b_1, b_2, b_3$ &0.5979409908808946 &  $\alpha_1$ & $s_1, s_2, s_3$ & 2.3066480724851703\\
+        $\alpha_2$ & $b_2, b_3, b_4$ &  0.970790878848798 & $\alpha_2$ & $s_2, s_3, s_4$ &  1.9911963312441734\\
+        $\alpha_3$ & $b_3, b_4, b_5$ &  1.0040309784100117 & $\alpha_3$ & $s_4, s_5, s_6$& 0.4386730513668118\\
+        $\alpha_4$ & $b_4, b_5, b_6$ & 0.999421758434133 & & &\\
+        $\alpha_5$ & $b_5, b_6, b_7$ & 1.0000825604051762 & & &\\
+        $\alpha_6$ & $b_6, b_7, b_8$ & 0.9999879905828613 & & &\\
+        $\alpha_7$ & $b_7, b_8, b_9$ & 1.00000323036613 & & &\\
+        $\alpha_5$ & $b_8, b_{9}, b_{10}$ & 0.999988964247029 & & &\\
+        \end{tabular}
+    \end{table}
+    \begin{enumerate}
+        
+    \item[] Looking at Fixed-Point numerical convergences we see it does fluctuate but stays around 1. Thus this means that Fixed-Point in this case converged linearly. But, looking at Steffensens we see that it fluctuates around 2, meaning Steffensens converges quadratically. Based on the numerical convergences we can say that Steffensens converges faster than Fixed-point iteration in this problem. This is justified by the results in Table 3 were steffensen's Method outperforms Fixed-Point iteration, where Steffensen's Method converges in just 5 iterations and Fixed-Point converges in 12 iterations. From these results we can say that both theoretically and computationally that Steffensen's Method converges faster than Fixed-Point iteration. 
+    \end{enumerate}
+    
+\end{document}
