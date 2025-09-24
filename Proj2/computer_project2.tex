@@ -1,0 +1,393 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath,amssymb,amsthm} % For math environments and symbols
+%\usepackage{geometry} % For page layout
+\usepackage{hyperref} % For hyperlinks
+\usepackage{graphicx} % For graphics
+%\usepackage{caption} % For custom captions (if needed)
+\usepackage{enumerate}
+\usepackage{enumitem} % For custom enumeration labels (replaces enumerate package)
+\usepackage{tikz}
+\usepackage{caption}
+\usepackage{wasysym}  % Provides card suit symbols like \spadesuit, \heartsuit, etc.
+\usepackage{textcomp} % For additional symbols
+\usepackage{subcaption}
+\usepackage{xcolor}
+% Define an "example" environment for clarity
+\newtheorem{example}{Example}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{theorem}{Theorem}
+\usepackage[top=1in, bottom=1in, left=1in, right=1in]{geometry}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{placeins}
+\usepackage{float} % Add this in the preamble
+\usepackage{subfig}  % For subfigures
+\usepackage{subcaption}
+
+% Define colors
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+% Define listing style
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\lstset{style=mystyle}
+
+
+\title{ACMS 40390: Computer Project 2}
+\author{Leonardo Molina}
+\date{March 2025}
+
+\begin{document}
+\maketitle
+\textbf{Note: All problems were solved using the codes provided in class folder.
+Any extra codes that were used are included in the document. As well, the notebook
+is attached in the assignment for reference if needed. The notebook contains all function declarations of all the interpolating and root finding methods used.}
+\begin{enumerate}
+    \item \begin{enumerate}
+        \item Construct the Lagrange interpolating polynomial, Hermite polynomial and natural cubic spline using $x_0 = -3, x_1 = -1.5, x_2 = 0, x_3 = 1.5, x_4 = 3$ and $f(x) = x\text{cos}(x)$. Plot the function $f$ , as well as the interpolations on the same graph. Find the relative error between the exact value and the approximations of $f(2)$ obtained by each interpolant
+
+        \item [] \textcolor{red}{Solution}
+        \item [] The points used for the different interpolating polynomials
+        \begin{table}[h]
+            \centering
+            \begin{tabular}{c|c|c|c}
+                 \hline
+                 k & $x_k$ & $f(x_k)$ & $f'(x_k)$  \\
+                 \hline 
+                 0 & -3 & 2.9699774898 & -1.41335252078 \\
+                 1 & -1.5 & -0.106105802502 & -1.42550527824 \\
+                 2 & 0 & 0 & 1 \\
+                 3 & 1.5 & 0.106105802502 & -1.42550527824 \\
+                 4 & 3 & -2.9699774898 & -1.41335252078 \\
+            \end{tabular}
+            \caption{Data points }
+            \label{tab:my_label}
+        \end{table}
+        \\
+        The following functions are for Lagrange interpolating polynomial, Hermite polynomial and natural cubic spline were constructed using the class code. 
+        \item []\textbf{ Lagrange Interpolating polynomial}
+        \[P_4(x)=2.96997749-2.05072219(x+3)+0.70715313(x+3)(x+1.5)-0.15714514(x+3)(x+1.5)(x)\]
+        \item [] \textbf{Hermite Polynomial }
+        \begin{align}
+            H_9(x) &= 2.96997749 -1.4133525(x+3)-4.24913116\times10^{-1}(x+3)^2 + 5.61149596\times10^{-1}(x+3)^2(x+1.5)\nonumber \\
+            &-1.22529453\times10^{-1}(x+3)^2(x+1.5)^2-8.66264959\times10^{-3}(x+3)^2(x+1.5)^2(x) \nonumber \\
+            &+6.60877789\times 10^{-3}(x+3)^2(x+1.5)(x)^2-7.42484091\times10^{-4}(x+3)^2(x+1.5)^2(x)^2(x-1.5)\nonumber \\
+            &-5.77859559\times 10^{-5}(x+3)^2(x+1.5)^2(x)^2(x-1.5)^2\nonumber\\
+            &+1.92619853\times10^{-5}(x+3)^2(x+1.5)^2(x)^2(x-1.5)^2(x-3)
+            \nonumber
+        \end{align}
+        \item [] \textbf{Natural Cubic Spline}
+        \end{enumerate}
+        \[S(x)=\begin{cases}
+            S_0(x)=2.9699774898 -2.58108704(x+3)+0.23571771(x+3)^3,\quad &-3\leq x \leq -1.5\\
+            S_1(x)=-0.106105802502-0.9899925(x+1.5)+1.0607297(x+1.5)^2\\ \hspace{12mm} -0.23571771(x+1.5)^3, & -1.5 \leq x \leq 0 \\
+            S_2(x)= 0.60110205x+5.55111512\times10^{-17}x^2-0.23571771x^3,  & 0 \leq x \leq 1.5 \\
+            S_3(x)=0.106105802502  -0.9899925(x-1.5)-1.06072970(x-1.5)^2\\
+            \hspace{12mm} +0.23571771(x-1.5)^3, & 1.5 \leq x \leq 3
+        \end{cases}\]
+    \begin{enumerate}
+        \item []The following table shows the polynomial used, the approximated value of $f(2)$ and the relative and percent error. For the function $f(x)=x\text{cos}(x)$ at the value $f(2)=-0.8322936730942848$
+    \end{enumerate}
+    \aftergroup\clearpage 
+        \begin{table}[H]
+            \centering
+            \begin{tabular}{c|c|c|c}
+                 \hline
+                 Polynomial type & Approximation & Relative error & Percent error 
+                 \\ \hline
+                 
+                 Lagrange &  -0.4085335883585177 & 0.5091473099396758 & 50.91 \% \\
+                 Hermite & -0.8321558141670302 & 0.00016563736059901546 & 0.017 \% \\
+                 Natural Cubic Spline & -0.6246081565242222 & 0.24953393649856012 & 24.95 \% \\
+            \end{tabular}
+            \caption{Approximation Errors}
+            \label{tab:my_label}
+        \end{table}
+
+    \begin{enumerate}
+        \item [] Next the a plot is shown with all the polynomials and the original function. 
+    \end{enumerate}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=.85\linewidth]{p1pa.png}
+        \caption{Polynomials Plotted}
+        \label{fig:enter-label}
+    \end{figure}
+    \begin{enumerate}
+        \item [] From the graph and the relative errors it is clear to see that the Hermite polynomial approximates the function $f$ the best. This is followed by the Natural cubic spline and then finally the Lagrange polynomial. In this case we don't really see oscillation in either function since the number of data points is small. 
+    \end{enumerate}
+    \begin{enumerate}
+
+          
+        \item[(b)] Repeat the previous problem using function $f (x) = e^x\text{cos}(x) \text{tanh}(8x)$ and 15 equidistantly distributed points in [-1, 5], such that $x_0 = -1 < x_1 < \dots < x_{14} = 5$. Find the relative error between the exact value and the approximations of $f (-0.8)$ obtained by each interpolant.
+        \item [] \textcolor{red}{Solution:}
+        \item [] First we need to find the derivative of $f$ in order to create the Hermite Polynomial. 
+        \[\frac{d}{dx}(e^x\text{cos}(x)\text{tanh}(8x))=e^x\text{cos}(x)\text{tanh}(8x)+e^x(-\text{sin}(x)\text{tanh}(8x)+8\text{sech}^2(8x)\text{cos}(x))\]
+        
+        \item [] In the code the function called derivative is used and is split up in the following structure.
+        \[\frac{d}{dx} \underbrace{\left( e^x \cos(x) \tanh(8x)\right)}_{\text{Original Function}} = \underbrace{e^x \cos(x) \tanh(8x)}_{\text{Chain Derivative of $e^x$}} + \underbrace{e^x (-\sin(x) \tanh(8x))}_{\text{Chain Derivative of } \cos(x) } + \underbrace{e^x (8\ \text{sech}^2(8x) \cos(x))}_{\text{Chain Derivative of } \tanh(8x)}\]
+
+        \item [] The code below was used to get 15 equidistantly distributed points in [-1,5] and the corresponding y-values when applying $f(x)$ and $f'(x)$. 
+         \begin{lstlisting}[language=Python]
+def derivative(x: float) -> float:
+  sech = lambda x: (1/np.cosh(x))
+  first_chain = lambda x: np.exp(x)*np.cos(x)*np.tanh(8*x)
+  second_chain = lambda x: np.exp(x)*-np.sin(x)*np.tanh(8*x)
+  third_chain = lambda x: np.exp(x)*8*(sech(8*x)**2)*np.cos(x)
+  return first_chain(x) + second_chain(x) + third_chain(x)
+
+
+n = 15 # number of points 
+x = np.linspace(-1, 5, n) # x-points 
+y = np.array(list(map(lambda x: np.exp(x)*np.cos(x)*np.tanh(8*x), x))) # y-data 
+df = np.array(list(map(lambda x: derivative(x), x))) # derivative of f\end{lstlisting}
+
+    \item [] Now that we have the data points we need we can run the class code to get the difference tables for Lagrange and Hermite polynomials. As well, we can get the coefficients for the natural cubic spline. Since we are dealing with large data points the polynomials will be extremely long to write down. Thus, the code provided below was used to print out each polynomial. 
+
+
+    \item [] \textbf{Lagrange Polynomial}
+    \item [] \textit{Code}
+    \begin{lstlisting}[language=Python]
+print(f"P_14(x)={Q[0][0]}", end='')
+
+# add (x-x_0) terms to list 
+cond = lambda x: ' + ' + str(np.abs(x)) + ')' if str(x).startswith('-') else ' - ' + str(x) + ')'
+x_diff = ['(x' + cond(x[0])]
+for i in range(1, len(x)-1):
+  x_diff.append(x_diff[i-1] + '(x' + cond(x[i]))
+
+# print out lagrange polynomial 
+for i in range(1,len(Q)):
+  print(f" { '-' if str(Q[i][i]).startswith('-') else '+'} {np.abs(Q[i][i])}", end='')
+  print(f"{x_diff[i-1]}", end='')
+print()
+    \end{lstlisting}
+    \item [] \textit{Polynomial}
+    \begin{lstlisting}[language=python]
+P_14(x)=-0.19876606561006008 - 0.6443108528789476(x + 1.0) + 0.13993079644516826(x + 1.0)(x + 0.5714285714285714) + 4.496223851478091(x + 1.0)(x + 0.5714285714285714)(x + 0.1428571428571429) - 7.356238746549742(x + 1.0)(x + 0.5714285714285714)(x + 0.1428571428571429)(x - 0.2857142857142856) + 6.288942482691113(x + 1.0)(x + 0.5714285714285714)(x + 0.1428571428571429)(x - 0.2857142857142856)(x - 0.7142857142857142) - 3.9262584298421745(x + 1.0)(x + 0.5714285714285714)(x + 0.1428571428571429)(x - 0.2857142857142856)(x - 0.7142857142857142)(x - 1.1428571428571428) + 1.9122846815873482(x + 1.0)(x + 0.5714285714285714)(x + 0.1428571428571429)(x - 0.2857142857142856)(x - 0.7142857142857142)(x - 1.1428571428571428)(x - 1.5714285714285712) - 0.7611187159917341(x + 1.0)(x + 0.5714285714285714)(x + 0.1428571428571429)(x - 0.2857142857142856)(x - 0.7142857142857142)(x - 1.1428571428571428)(x - 1.5714285714285712)(x - 2.0) + 0.25833639193845376(x + 1.0)(x + 0.5714285714285714)(x + 0.1428571428571429)(x - 0.2857142857142856)(x - 0.7142857142857142)(x - 1.1428571428571428)(x - 1.5714285714285712)(x - 2.0)(x - 2.4285714285714284) - 0.07630717814177843(x + 1.0)(x + 0.5714285714285714)(x + 0.1428571428571429)(x - 0.2857142857142856)(x - 0.7142857142857142)(x - 1.1428571428571428)(x - 1.5714285714285712)(x - 2.0)(x - 2.4285714285714284)(x - 2.8571428571428568) + 0.019939805136464612(x + 1.0)(x + 0.5714285714285714)(x + 0.1428571428571429)(x - 0.2857142857142856)(x - 0.7142857142857142)(x - 1.1428571428571428)(x - 1.5714285714285712)(x - 2.0)(x - 2.4285714285714284)(x - 2.8571428571428568)(x - 3.2857142857142856) - 0.00467982841174402(x + 1.0)(x + 0.5714285714285714)(x + 0.1428571428571429)(x - 0.2857142857142856)(x - 0.7142857142857142)(x - 1.1428571428571428)(x - 1.5714285714285712)(x - 2.0)(x - 2.4285714285714284)(x - 2.8571428571428568)(x - 3.2857142857142856)(x - 3.7142857142857144) + 0.0009964565790140103(x + 1.0)(x + 0.5714285714285714)(x + 0.1428571428571429)(x - 0.2857142857142856)(x - 0.7142857142857142)(x - 1.1428571428571428)(x - 1.5714285714285712)(x - 2.0)(x - 2.4285714285714284)(x - 2.8571428571428568)(x - 3.2857142857142856)(x - 3.7142857142857144)(x - 4.142857142857142) - 0.00019414516275191845(x + 1.0)(x + 0.5714285714285714)(x + 0.1428571428571429)(x - 0.2857142857142856)(x - 0.7142857142857142)(x - 1.1428571428571428)(x - 1.5714285714285712)(x - 2.0)(x - 2.4285714285714284)(x - 2.8571428571428568)(x - 3.2857142857142856)(x - 3.7142857142857144)(x - 4.142857142857142)(x - 4.571428571428571)\end{lstlisting}
+    \item []
+    \item [] \textbf{Hermite Polynomial}
+    \item [] \textit{Code}
+    \begin{lstlisting}[language=Python]
+print(f"H_29(x)={hermite_div_diff[0][0]}", end='')
+
+# x values doubled 
+x_2=np.zeros(2*15)
+for i in range(0,15):
+  x_2[2*i]=x[i]
+  x_2[2*i+1]=x[i]
+
+#(x-x_k) terms 
+x_diff = ['(x' + cond(x_2[0])]
+for i in range(1, len(x_2)-1):
+  val = x_diff[i-1] + '(x' + cond(x_2[i]) if x_2[i-1] != x_2[i] else x_diff[i-1] + '^2'
+  x_diff.append(val)
+
+# print out hermtie polynomial 
+for i in range(1, len(hermite_div_diff)):
+  print(f" {'-' if str(hermite_div_diff[i][i]).startswith('-') else '+'} {np.abs(hermite_div_diff[i][i])}", end='')
+  print(f"{x_diff[i-1]}", end='')
+print()
+    \end{lstlisting}
+
+    \item [] \textit{Polynomial}
+    \begin{lstlisting}[language=Python]
+        H_29(x)=-0.19876606561006008 - 0.5083251558088653(x + 1.0) - 0.3172999598301921(x + 1.0)^2 + 0.009089453951520627(x + 1.0)^2(x + 0.5714285714285714) + 1.2234749995293777(x + 1.0)^2(x + 0.5714285714285714)^2 + 10.253524426915478(x + 1.0)^2(x + 0.5714285714285714)^2(x + 0.1428571428571429) - 18.865113794726614(x + 1.0)^2(x + 0.5714285714285714)^2(x + 0.1428571428571429)^2 - 1.774300229229225(x + 1.0)^2(x + 0.5714285714285714)^2(x + 0.1428571428571429)^2(x - 0.2857142857142856) + 38.01149517809232(x + 1.0)^2(x + 0.5714285714285714)^2(x + 0.1428571428571429)^2(x - 0.2857142857142856)^2 - 95.022664283202(x + 1.0)^2(x + 0.5714285714285714)^2(x + 0.1428571428571429)^2(x - 0.2857142857142856)^2(x - 0.7142857142857142) + 102.57529610969753(x + 1.0)^2(x + 0.5714285714285714)^2(x + 0.1428571428571429)^2(x - 0.2857142857142856)^2(x - 0.7142857142857142)^2 - 103.33480783244839(x + 1.0)^2(x + 0.5714285714285714)^2(x + 0.1428571428571429)^2(x - 0.2857142857142856)^2(x - 0.7142857142857142)^2(x - 1.1428571428571428) + 
+        70.8267542726202(x + 1.0)^2(x + 0.5714285714285714)^2(x + 0.1428571428571429)^2(x - 0.2857142857142856)^2(x - 0.7142857142857142)^2(x - 1.1428571428571428)^2 - 47.500002802289686(x + 1.0)^2(x + 0.5714285714285714)^2(x + 0.1428571428571429)^2(x - 0.2857142857142856)^2(x - 0.7142857142857142)^2(x - 1.1428571428571428)^2(x - 1.5714285714285712) + 24.456034932795593(x + 1.0)^2(x + 0.5714285714285714)^2(x + 0.1428571428571429)^2(x - 0.2857142857142856)^2(x - 0.7142857142857142)^2(x - 1.1428571428571428)^2(x - 1.5714285714285712)^2 - 12.45743094099627(x + 1.0)^2(x + 0.5714285714285714)^2(x + 0.1428571428571429)^2(x - 0.2857142857142856)^2(x - 0.7142857142857142)^2(x - 1.1428571428571428)^2(x - 1.5714285714285712)^2(x - 2.0) + 5.173127111435908(x + 1.0)^2(x + 0.5714285714285714)^2(x + 0.1428571428571429)^2(x - 0.2857142857142856)^2(x - 0.7142857142857142)^2(x - 1.1428571428571428)^2(x - 1.5714285714285712)^2(x - 2.0)^2 - 2.1341929900394017(x + 1.0)^2(x + 0.5714285714285714)^2(x + 0.1428571428571429)^2(x - 0.2857142857142856)^2(x - 0.7142857142857142)^2(x - 1.1428571428571428)^2(x - 1.5714285714285712)^2(x - 2.0)^2(x - 2.4285714285714284) + 0.7447325471052617(x + 1.0)^2(x + 0.5714285714285714)^2(x + 0.1428571428571429)^2(x - 0.2857142857142856)^2(x - 0.7142857142857142)^2(x - 1.1428571428571428)^2(x - 1.5714285714285712)^2(x - 2.0)^2(x - 2.4285714285714284)^2 - 0.25869089235144416(x + 1.0)^2(x + 0.5714285714285714)^2(x + 0.1428571428571429)^2(x - 0.2857142857142856)^2(x - 0.7142857142857142)^2(x - 1.1428571428571428)^2(x - 1.5714285714285712)^2(x - 2.0)^2(x - 2.4285714285714284)^2(x - 2.8571428571428568) + 0.0779449086374152(x + 1.0)^2(x + 0.5714285714285714)^2(x + 0.1428571428571429)^2(x - 0.2857142857142856)^2(x - 0.7142857142857142)^2(x - 1.1428571428571428)^2(x - 1.5714285714285712)^2(x - 2.0)^2(x - 2.4285714285714284)^2(x - 2.8571428571428568)^2 - 0.02340335370048022(x + 1.0)^2(x + 0.5714285714285714)^2(x + 0.1428571428571429)^2(x - 0.2857142857142856)^2(x - 0.7142857142857142)^2(x - 1.1428571428571428)^2(x - 1.5714285714285712)^2(x - 2.0)^2(x - 2.4285714285714284)^2(x - 2.8571428571428568)^2(x - 3.2857142857142856) + 
+        0.0062085394838812084(x + 1.0)^2(x + 0.5714285714285714)^2(x + 0.1428571428571429)^2(x - 0.2857142857142856)^2(x - 0.7142857142857142)^2(x - 1.1428571428571428)^2(x - 1.5714285714285712)^2(x - 2.0)^2(x - 2.4285714285714284)^2(x - 2.8571428571428568)^2(x - 3.2857142857142856)^2 - 0.001642351709751003(x + 1.0)^2(x + 0.5714285714285714)^2(x + 0.1428571428571429)^2(x - 0.2857142857142856)^2(x - 0.7142857142857142)^2(x - 1.1428571428571428)^2(x - 1.5714285714285712)^2(x - 2.0)^2(x - 2.4285714285714284)^2(x - 2.8571428571428568)^2(x - 3.2857142857142856)^2(x - 3.7142857142857144) + 0.0003892971192133722(x + 1.0)^2(x + 0.5714285714285714)^2(x + 0.1428571428571429)^2(x - 0.2857142857142856)^2(x - 0.7142857142857142)^2(x - 1.1428571428571428)^2(x - 1.5714285714285712)^2(x - 2.0)^2(x - 2.4285714285714284)^2(x - 2.8571428571428568)^2(x - 3.2857142857142856)^2(x - 3.7142857142857144)^2 - 9.205368912674637e-05(x + 1.0)^2(x + 0.5714285714285714)^2(x + 0.1428571428571429)^2(x - 0.2857142857142856)^2(x - 0.7142857142857142)^2(x - 1.1428571428571428)^2(x - 1.5714285714285712)^2(x - 2.0)^2(x - 2.4285714285714284)^2(x - 2.8571428571428568)^2(x - 3.2857142857142856)^2(x - 3.7142857142857144)^2(x - 4.142857142857142) + 
+        1.9723303515541812e-05(x + 1.0)^2(x + 0.5714285714285714)^2(x + 0.1428571428571429)^2(x - 0.2857142857142856)^2(x - 0.7142857142857142)^2(x - 1.1428571428571428)^2(x - 1.5714285714285712)^2(x - 2.0)^2(x - 2.4285714285714284)^2(x - 2.8571428571428568)^2(x - 3.2857142857142856)^2(x - 3.7142857142857144)^2(x - 4.142857142857142)^2 - 4.216792176806236e-06(x + 1.0)^2(x + 0.5714285714285714)^2(x + 0.1428571428571429)^2(x - 0.2857142857142856)^2(x - 0.7142857142857142)^2(x - 1.1428571428571428)^2(x - 1.5714285714285712)^2(x - 2.0)^2(x - 2.4285714285714284)^2(x - 2.8571428571428568)^2(x - 3.2857142857142856)^2(x - 3.7142857142857144)^2(x - 4.142857142857142)^2(x - 4.571428571428571) + 8.243135910053061e-07(x + 1.0)^2(x + 0.5714285714285714)^2(x + 0.1428571428571429)^2(x - 0.2857142857142856)^2(x - 0.7142857142857142)^2(x - 1.1428571428571428)^2(x - 1.5714285714285712)^2(x - 2.0)^2(x - 2.4285714285714284)^2(x - 2.8571428571428568)^2(x - 3.2857142857142856)^2(x - 3.7142857142857144)^2(x - 4.142857142857142)^2(x - 4.571428571428571)^2 - 1.6082267058534345e-07(x + 1.0)^2(x + 0.5714285714285714)^2(x + 0.1428571428571429)^2(x - 0.2857142857142856)^2(x - 0.7142857142857142)^2(x - 1.1428571428571428)^2(x - 1.5714285714285712)^2(x - 2.0)^2(x - 2.4285714285714284)^2(x - 2.8571428571428568)^2(x - 3.2857142857142856)^2(x - 3.7142857142857144)^2(x - 4.142857142857142)^2(x - 4.571428571428571)^2(x - 5.0)
+    \end{lstlisting}
+    \item [] 
+    \item [] \textbf{Natural Cubic Spline}
+    \item [] \textit{code}
+    \begin{lstlisting}[language=Python]
+cond = lambda x: '-' if str(x).startswith('-') else '+'
+
+for i in range(len(b)):
+  print(f"S_{i} = {y[i]}", end='')
+  print(f" {cond(b[i])} {np.abs(b[i])} (x {cond(x[i])} {np.abs(x[i])})", end='')
+  print(f" {cond(c[i])} {np.abs(c[i])} (x {cond(x[i])} {np.abs(x[i])})^2", end='')
+  print(f" {cond(d[i])} {np.abs(d[i])} (x {cond(x[i])} {np.abs(x[i])})^3", end='')
+  print(f"\t\t {x[i]} <= x <= {x[i+1]}")
+
+print()\end{lstlisting}
+    \item [] \textit{Polynomials}
+    \begin{lstlisting}[language=Python]
+S_0 = -0.19876606561006008 - 0.24178788399185885 (x - 1.0) + 0.0 (x - 1.0)^2 - 2.1915139417185943 (x - 1.0)^3		 -1.0 <= x <= -0.5714285714285714
+S_1 = -0.47489928827246625 - 1.449356790653125 (x - 0.5714285714285714) - 2.817660782209621 (x - 0.5714285714285714)^2 + 11.610580092003758 (x - 0.5714285714285714)^3		 -0.5714285714285714 <= x <= -0.1428571428571429
+S_2 = -0.6996293612203207 + 2.5331719773325347 (x - 0.1428571428571429) + 12.110227907509495 (x - 0.1428571428571429)^2 - 17.27346331742789 (x - 0.1428571428571429)^3		 -0.1428571428571429 <= x <= 0.2857142857142856
+S_3 = 1.2506246599762614 + 3.395336519064081 (x + 0.2857142857142856) - 10.098510643469218 (x + 0.2857142857142856)^2 + 8.796446322064725 (x + 0.2857142857142856)^3		 0.2857142857142856 <= x <= 0.7142857142857142
+S_4 = 1.5433720315786135 - 0.41350830399631877 (x + 0.7142857142857142) + 1.211206056328285 (x + 0.7142857142857142)^2 - 3.6498926418754896 (x + 0.7142857142857142)^3		 0.7142857142857142 <= x <= 1.1428571428571428
+S_5 = 1.3013112721925635 - 1.3864970175646916 (x + 1.1428571428571428) - 3.4815130546544877 (x + 1.1428571428571428)^2 - 0.8978978415539199 (x + 1.1428571428571428)^3		 1.1428571428571428 <= x <= 1.5714285714285712
+S_6 = -0.0030433218225907927 - 4.865411099553349 (x + 1.5714285714285712) - 4.635953136652384 (x + 1.5714285714285712)^2 - 1.7176832352104252 (x + 1.5714285714285712)^3		 1.5714285714285712 <= x <= 2.0
+S_7 = -3.0749323206392813 - 9.785563734044814 (x + 2.0) - 6.844403010494361 (x + 2.0)^2 - 0.68077423712837 (x + 2.0)^3		 2.0 <= x <= 2.4285714285714284
+S_8 = -8.579469238913909 - 16.027315383906625 (x + 2.4285714285714284) - 7.71968417251655 (x + 2.4285714285714284)^2 + 1.958661782810793 (x + 2.4285714285714284)^3		 2.4285714285714284 <= x <= 2.8571428571428568
+S_9 = -16.71203949012943 - 21.564924916759768 (x + 2.8571428571428568) - 5.201404737474103 (x + 2.8571428571428568)^2 + 5.8252332978583015 (x + 2.8571428571428568)^3		 2.8571428571428568 <= x <= 3.2857142857142856
+S_10 = -26.450964161215094 - 22.813449405162586 (x + 3.2857142857142856) + 2.28818093120086 (x + 3.2857142857142856)^2 + 16.833013090334195 (x + 3.2857142857142856)^3		 3.2857142857142856 <= x <= 3.7142857142857144
+S_11 = -34.482830955542276 - 11.57681772047973 (x + 3.7142857142857144) + 23.930626333059124 (x + 3.7142857142857144)^2 + 13.800639759648016 (x + 3.7142857142857144)^3		 3.7142857142857144 <= x <= 4.142857142857142
+S_12 = -33.96255536492217 + 16.539581861132035 (x + 4.142857142857142) + 41.67430602403512 (x + 4.142857142857142)^2 + 71.60358454255558 (x + 4.142857142857142)^3		 4.142857142857142 <= x <= 4.571428571428571
+S_13 = -13.583264998305166 + 91.71545197661122 (x + 4.571428571428571) + 133.7360575787495 (x + 4.571428571428571)^2 - 104.01693367236065 (x + 4.571428571428571)^3		 4.571428571428571 <= x <= 5.0\end{lstlisting}
+
+    \item [] The following table shows the polynomials used, the approximated value of $f(-0.8)$ and the relative and percent error. This was done for the function $f(x)=e^x\text{cos}(x)\text{tanh}(8x)$, and using this function we get $f(-0.8)= -0.3130487754867618$
+    \begin{table}[H]
+        \centering
+        \begin{tabular}{c|c|c|c}
+             \hline
+             Polynomial type & Approximation & Relative Error & Percent Error \\ \hline
+             Lagrange & -0.4085335883585177 & 0.3050157686235504 & 30.50
+             \\ Hermite & 100.13613640672774 & 320.87391182420487 & 32087.39\\
+             Natural Cubic Spline & -0.26465575394218055 & 0.15458620296257217 & 15.46
+             
+        \end{tabular}
+        \caption{Approximation Errors }
+        \label{tab:my_label}
+    \end{table}
+
+    \item [] Next a plot is shown with all the polynomials and the original function. 
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\linewidth]{p1pb.png}
+        \caption{Polynomials plotted}
+        \label{fig:enter-label}
+    \end{figure}
+
+    \item [] From the graph and the relative errors it is clear that the natural cubic spline approximates function $f$ the best. This is followed by the Lagrange polynomial and then finally the Hermite polynomial. In this case we do see oscillation near the ends points of the function with Hermite polynomial demonstrating the largest oscillation. This indicates that Natural cubic splines are better at approximating functions when we are using a large number of data points. 
+    \end{enumerate}
+    
+
+
+    \item A security camera captured an image of a person committing a crime. The camera takes snapshots every 5 minutes, and it took 5 images of the suspect approaching the point at which the crime was committed and then running away. If the position of the man in the first image is denoted by y = 0, and the position of the point at which the crime is committed is denoted by y = 15.8, approximate the time when the crime was committed using the data below. 
+    \item []The times at which the snapshots were taken and the position of the suspect are given in the following table
+    \begin{table}[h]
+        \centering
+        \begin{tabular}{c|c}
+             \hline 
+             time & position \\ \hline
+             12:30 am & 0 \\
+             12:35 am & 3 \\
+             12:40 am & 8 \\
+             12:45 am & 20 \\
+             12:50 am & 35 \\
+        \end{tabular}
+        \label{tab:my_label}
+    \end{table}
+    \item [] \textit{Note: Create a new table by denoting 12:30 am as x = 0, 12:35 am as x = 5, etc:}
+    \item [] \textit{Use polynomial interpolation to create a function (interpolant) $P(x)$ that passes through points $(x, y)$. Using the equation for the interpolant, use a root finding or a fixed point algorithm to solve $P (x) = 15.8$. After computing x, find the time at which the crime was committed.}
+    \item [] \textbf{Upload to Canvas the following information}
+    \begin{enumerate}
+        \item which polynomial approximation was used and the equation of the approximating polynomial
+        \begin{table}[h]
+            \centering
+            \begin{tabular}{c|c}
+                 \hline 
+                 x & y \\ \hline
+                 0 & 0 \\
+                 5 & 3 \\
+                 10 & 8 \\ 
+                 15 & 20 \\
+                 20 & 35 \\
+                
+            \end{tabular}
+            \label{tab:my_label}
+        \end{table}
+        
+        \item which root-finding or fixed point algorithm was used to solve $P (x) = 15.8$ and the final approximation. Also include all the parameters used in the code (function, initial approximation, tolerance, etc)
+        \item the number of iterations needed to reach the final approximation
+        \item  time at which the crime was committed (including hour, minutes and seconds)
+
+        \item []
+        \item [] \textcolor{red}{Solution}
+        \item [] The polynomial approximation used for the data points will be natural cubic spline. This is because we do not have the derivatives of any of the points. This eliminates using Hermite polynomials and clamped cubic spline. Additionally, the reason why I choose natural cubic spline over Lagrange polynomials is because it was more accurate in the previous problem. As well, natural cubic spline did not suffer from oscillation near the end points as Lagrange polynomial did in 1.b. Thus, I think the most suitable polynomial approximation for this problem is natural cubic spline.  
+        \item [] \textbf{Natural Cubic Spline}
+        \end{enumerate}
+        \[S(x)=\begin{cases}
+            S_0(x)=0.58214286x+0.00071429x^3, & 0 \leq x\leq 5\\
+            S_1(x)=3+0.63571429(x-5)+0.01071429(x-5)^2+0.01242857(x-1.5)^3, & 5\leq x \leq 10\\
+            S_2(x)=8+1.675(x-10)+0.19714286(x-10)^2-0.01042857(x-10)^3, & 10 \leq x \leq 15\\
+            S_3(x)=20+2.86428571(x-15)+0.04071429(x-15)^2--0.00271429(x-15)^3,& 15 \leq x \leq 20 
+        \end{cases}\]
+        \begin{enumerate}
+            
+        \item [] From the previous coding project the top root-finding algorithms were Newtons and Secant method. Since we used Natural Cubic spline we have 4 different polynomials that we need to account for and the most straightforward method to use would be Secant Method since we won't have to take any derivatives, which is needed for Newtons Method. Thus, using Secant Methods we need two initial conditions which will be $p_0=13.25$ and $p_1=13.75$. These initial  approximations/conditions were found using Figure 4 by trying to get as close as possible to the root. Finally, the tolerance for the secant method was set to $10^{-8}$. 
+
+
+    \begin{center}[H]
+        \begin{minipage}{0.40\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{cubic spline org.png}
+            \captionof{figure}{Natural Cubic Spline on points}
+        \end{minipage}
+        \hfill
+        \begin{minipage}{0.40\textwidth}
+            \centering
+            \includegraphics[width=\linewidth]{cubic spline set up.png}
+            \captionof{figure}{Root-finding Spline }
+        \end{minipage}
+    \end{center}
+
+    \item [] In order to run the secant method we modified the secant and evaluation of spline functions, the modifications are shown below. Since, we used natural cubic spline we subtracted 15.8 from each polynomial when it is evaluated. This new modification is called in the secant method to get the new root-finding Natural cubic spline. 
+    \begin{lstlisting}[language=Python]
+def root_eval_spline(n: int, xp: float, x: list[float], y: list[float], b: np.ndarray, c: np.ndarray, d: np.ndarray )-> float:
+  S=0
+  nn = n-1
+  for i in range(0,nn):
+    if xp>=x[i] and xp<=x[i+1]:
+      S=y[i]+b[i]*(xp-x[i])+c[i]*(xp-x[i])**2+d[i]*(xp-x[i])**3 -15.8 
+  
+  return S
+
+def secant_method(x0: float, x1:float, tol:float, args: tuple[int, list[float], list[float], np.ndarray, np.ndarray, np.ndarray], Nmax=1000000) -> None:
+  f = lambda x: root_eval_spline(args[0], x, args[1], args[2], args[3], args[4], args[5])
+  i=1
+  while i < Nmax:
+    x = x1 - f(x1)*(x1-x0)/(f(x1)-f(x0))
+    if np.abs(x-x1)/(np.abs(x)) <tol:
+      print("Root is =", x)
+      print("f(x) =", eval_spline(args[0], x, args[1], args[2], args[3], args[4], args[5]))
+      print("Number of iteration: ", i)
+      break
+    # print(x)
+    x0=x1
+    x1=x
+    i += 1\end{lstlisting}
+    \item [] Finally, running the Secant method we got that the root of the function is 13.488626798195694. Below in Table 4 is the perfromance of the Secant Method on the natural cubic spline.  
+    \begin{table}[H]
+        \centering
+        \begin{tabular}{c|c|c|c}
+            \hline 
+             Method & Initial condition & Root/fixed Point & Iterations \\ \hline 
+             Secant Method & $p_0=13.25 $ \& $p_1=13.75$ & 13.488626798195694 & 4\\
+        \end{tabular}
+        \caption{Root finding Information}
+        \label{tab:my_label}
+    \end{table}
+    \item []Based on the results from the secant method the crime was committed 13 minutes and 49 seconds after 12:30 am. This means the crime took place at approximately  12:43 and 49 seconds am. 
+
+
+\end{enumerate}
+
+\end{enumerate}
+\end{document}
